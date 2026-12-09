@@ -1,0 +1,100 @@
+﻿Matthew.Rem Floating To-Do Ball - User Guide
+===========================================
+
+[WHAT IT IS]
+A floating ball on your desktop: always on top and draggable. Click it to open today's to-do list,
+where you can mark items done, add new ones, and delete them.
+Built entirely with components included in Windows (PowerShell + WPF): no other software needs to be
+installed, no administrator rights are required, and it works offline.
+Supports Windows 10 / 11.
+
+[INSTALLATION]
+1. First, extract the whole zip ("Extract All") to a folder (do not double-click files inside the zip).
+2. Double-click "Install.bat". After a few seconds a blue-purple "To-do" floating ball appears on
+   screen, and the installation is complete.
+   - The program is copied to: C:\Users\<YourUserName>\Matthew.Rem\
+   - A shortcut named Matthew.Rem is created in the Startup folder, so it starts automatically every
+     time you sign in to Windows.
+   - If a todos.json file already exists, it is not overwritten.
+   - Upgrading: extract the new zip and double-click "Install.bat" again. The old version is stopped
+     and the program files are replaced automatically; your to-dos and the ball's position are kept.
+
+[HOW TO USE]
+- Click the ball: opens the panel. Click "Collapse" in the top-right corner (or press Esc) to fold it
+  back into the ball.
+- Drag the ball: place it anywhere on screen. The position is remembered for the next start.
+- Calendar: the panel contains a month calendar (weeks start on Monday); use < > to change months.
+  Days with to-dos have a small dot below the date
+  (yellow = has open to-dos, red = has overdue open to-dos, gray = all done).
+  - Click a day: the list shows only that day's to-dos; click it again to clear the filter.
+  - Click "All": shows all to-dos. Click "Today": shows only today's.
+  - If you add a to-do while a day is selected, it is assigned to that day by default, and the time
+    is optional.
+  - Click "Calendar" in the top-right corner to show or hide the month calendar (your choice is
+    remembered).
+- Tick the check box: mark as done. Click X: delete.
+- Add a to-do: type in the box at the bottom. The "Time" box is optional (18:30, 12-25, 12-25 09:00,
+  2026-12-25 09:00; if a day is selected, just enter 18:30). Click the "On time" button to cycle
+  through early reminders of 5 / 15 / 30 / 60 minutes. Press Enter or click "Add".
+
+[REMINDERS]
+- Only to-dos with a specific time trigger a reminder (date-only to-dos do not). At the due time (and
+  at any early reminder time you set), a small card slides in from the left at the bottom-left corner
+  of the main screen (above the taskbar), and a system notification sound plays. The card is always
+  on top, but it does not take keyboard focus away from the window you are typing in and does not
+  appear in the taskbar. The card offers:
+  Done (marks the to-do done) / Snooze 5, 10, or 30 min / Dismiss.
+- Each reminder appears only once: when it is shown, remindedAt is recorded in todos.json, so
+  restarting the program does not show it again. Choosing Snooze records snoozeUntil, and the
+  reminder appears once more when that time arrives.
+- Reminders missed while the program was not running (for example, while the PC was off) are shown
+  once the next time it starts.
+- If several reminders are due at the same time, they appear one after another.
+- Right-click the ball or the panel: Expand / Collapse, Hide, Open to-do file, Quit.
+- Hide: the ball disappears and a small icon appears in the system tray (bottom-right corner of the
+  screen, possibly inside the "^" overflow area). Left-click the tray icon to show or hide the ball;
+  right-click it to choose "Show", "Hide", or "Quit".
+  Reminders still appear while the ball is hidden.
+- Quit: right-click > Quit (it still starts automatically the next time you sign in; to stop it from
+  starting altogether, uninstall it).
+
+[TO-DO DATA FILE]
+Location: C:\Users\<YourUserName>\Matthew.Rem\todos.json (plain text, UTF-8 encoded)
+You can edit it directly in Notepad; changes are picked up automatically within about 2 seconds.
+Format:
+{
+  "version": 1,
+  "items": [
+    { "id": "a1b2c3d4", "text": "Submit homework", "done": false,
+      "due": "2026-12-10 18:00", "remindBefore": 15 },
+    { "id": "e5f6a7b8", "text": "Buy batteries", "done": false, "due": null }
+  ]
+}
+Fields:
+  id            Unique ID (optional; the program adds one automatically)
+  text          To-do text
+  done          true = done / false = open
+  due           Due date/time, or null; "yyyy-MM-dd HH:mm" (triggers a reminder) or just the date
+                "yyyy-MM-dd" (no reminder)
+  remindBefore  (optional) How many minutes early to remind; integer, default 0
+  remindedAt    (written automatically) When the reminder was last shown; do not edit
+  snoozeUntil   (written automatically) Snooze time; do not edit. To make an item remind you again,
+                change its due value.
+Files from older versions (without remindBefore and the other newer fields) work as they are.
+If the format is invalid, the top of the panel shows "todos.json has a format error. Please fix it
+and save." Fix the file and save it; the program never overwrites a file it cannot read.
+
+[UNINSTALLATION]
+Double-click "Uninstall.bat" (in the extracted folder, or C:\Users\<YourUserName>\Matthew.Rem\Uninstall.bat).
+It stops the program, removes the startup shortcut and the program folder, and asks whether to back up
+your to-do data to your Documents folder.
+
+[MESSAGES YOU MAY SEE]
+- After downloading from the internet, Windows SmartScreen may show "Windows protected your PC" /
+  "Unknown publisher". This happens because the scripts are not digitally signed. Click "More info" >
+  "Run anyway". You can also open the .bat and .ps1 files in Notepad to inspect them (they are plain
+  text scripts).
+- Antivirus software may occasionally warn about a script that starts PowerShell with a hidden window;
+  choose to allow it.
+- If the floating ball does not appear after installation, sign out and sign in again. If it still
+  does not appear, check C:\Users\<YourUserName>\Matthew.Rem\error.log

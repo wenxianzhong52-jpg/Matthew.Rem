@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew.Rem — Floating To-Do Ball for Windows</title>
+<meta name="description" content="Matthew.Rem: a floating to-do ball for Windows with a calendar and unobtrusive bottom-left reminders. Free, offline, and stored locally.">
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1f2333; --muted: #5d6478;
+    --accent: #5b5bd6; --accent2: #8b5cf6; --soft: #eef0ff; --border: #e5e7f0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header.hero {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #a855f7 100%);
+    color: #fff; text-align: center; padding: 64px 0 88px; position: relative; overflow: hidden;
+  }
+  .ball {
+    width: 88px; height: 88px; margin: 0 auto 22px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #dcdcff 30%, #8b8bf0 70%, #5b5bd6 100%);
+    box-shadow: 0 14px 40px rgba(0,0,0,.25), inset -6px -8px 18px rgba(60,50,160,.25);
+    display: flex; align-items: center; justify-content: center;
+    color: #3b3a9e; font-weight: 700; font-size: 20px; position: relative;
+  }
+  .badge {
+    position: absolute; top: -4px; right: -6px; min-width: 26px; height: 26px; padding: 0 7px;
+    border-radius: 13px; background: #ff5a5f; color: #fff; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
+  }
+  h1 { margin: 0; font-size: 44px; letter-spacing: .5px; }
+  .tagline { margin: 12px auto 0; font-size: 19px; opacity: .95; max-width: 560px; }
+  .btn {
+    display: inline-block; margin-top: 30px; padding: 15px 44px; border-radius: 999px;
+    background: #fff; color: #4f46e5; font-size: 20px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2); transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .meta { margin-top: 14px; font-size: 14px; opacity: .88; }
+  main { margin-top: -48px; padding-bottom: 48px; position: relative; }
+  section.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 28px; margin-bottom: 20px; box-shadow: 0 6px 24px rgba(31,35,51,.06);
+  }
+  h2 { margin: 0 0 14px; font-size: 22px; }
+  ul.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  @media (min-width: 680px) { ul.features { grid-template-columns: 1fr 1fr; } }
+  ul.features li { background: var(--soft); border-radius: 12px; padding: 14px 16px; }
+  ul.features b { display: block; margin-bottom: 2px; }
+  ul.features span { color: var(--muted); font-size: 15px; }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 8px 0 8px 46px; font-size: 17px; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 8px; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .note { background: #fff8e6; border: 1px solid #f4e2ad; border-radius: 12px; padding: 14px 16px; margin-top: 18px; font-size: 15px; }
+  kbd { background: #fff; border: 1px solid #d8dbe8; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font-family: inherit; font-size: 14px; }
+  code { background: #f1f2f8; border-radius: 6px; padding: 1px 6px; font-size: 14px; word-break: break-all; }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 0 40px; }
+  @media (max-width: 520px) {
+    h1 { font-size: 34px; }
+    .tagline { font-size: 17px; }
+    header.hero { padding: 48px 0 80px; }
+    section.card { padding: 22px 18px; }
+    .btn { width: 100%; padding: 15px 20px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="ball" aria-hidden="true">To-do<span class="badge">3</span></div>
+    <h1>Matthew.Rem</h1>
+    <p class="tagline">A floating to-do ball for your desktop, with a built-in calendar and gentle reminders in the bottom-left corner.</p>
+    <a class="btn" href="https://github.com/wenxianzhong52-jpg/Matthew.Rem/releases/latest/download/Matthew.Rem.zip">⬇ Download Matthew.Rem</a>
+    <div class="meta">Windows 10 / 11 · Free · Works offline</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>✨ Features</h2>
+    <ul class="features">
+      <li><b>🎈 Floating ball</b><span>Always on top and draggable; shows the number of open to-dos.</span></li>
+      <li><b>📅 Month calendar</b><span>Click the ball to open your to-do panel. Days with to-dos are marked with a dot; click a day to view or add to-dos for that day.</span></li>
+      <li><b>⏰ Due times &amp; early reminders</b><span>Give a to-do a time and optionally get reminded 5 / 15 / 30 / 60 minutes early.</span></li>
+      <li><b>🔔 Bottom-left reminder card</b><span>When a to-do is due, a small card slides in from the bottom-left corner without stealing focus or interrupting you. Choose Done, Snooze, or Dismiss.</span></li>
+      <li><b>🖱️ Hide &amp; tray icon</b><span>Right-click the ball or use the tray icon to hide, show, or quit.</span></li>
+      <li><b>🔒 Starts with Windows, stored locally</b><span>Appears automatically after you sign in. To-dos stay on your PC in <code>%USERPROFILE%\Matthew.Rem\todos.json</code>; no internet and no administrator rights required.</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>📦 Install in 3 steps</h2>
+    <ol class="steps">
+      <li>Click the <b>Download</b> button above to get <b>Matthew.Rem.zip</b>.</li>
+      <li>Right-click the zip file and choose <b>Extract All</b>.</li>
+      <li>Double-click <b>Install.bat</b>. After a few seconds the floating ball appears on your desktop.</li>
+    </ol>
+    <div class="note">
+      ⚠️ <b>If Windows shows "Unknown publisher":</b> the program is not digitally signed, so SmartScreen may show "Windows protected your PC" the first time you run it.
+      Click <kbd>More info</kbd> → <kbd>Run anyway</kbd>. All scripts are plain text; you can review the source code in the
+      <a href="https://github.com/wenxianzhong52-jpg/Matthew.Rem">GitHub repository</a>.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧹 Uninstall</h2>
+    <p style="margin:0">Double-click <b>Uninstall.bat</b> (in the extracted folder, or <code>%USERPROFILE%\Matthew.Rem\Uninstall.bat</code>).</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://github.com/wenxianzhong52-jpg/Matthew.Rem">GitHub repository</a> ·
+  <a href="https://github.com/wenxianzhong52-jpg/Matthew.Rem/releases">All releases</a>
+</footer>
+</body>
+</html>
